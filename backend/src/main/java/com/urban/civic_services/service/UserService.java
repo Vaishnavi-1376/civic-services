@@ -6,6 +6,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -19,21 +20,20 @@ public class UserService {
     }
 
     public User registerUser(User user) {
-        // Industry Standard: Hash the password before it touches the DB
+        Optional<User> existingUser = userRepository.findByEmail(user.getEmail());
+        if (existingUser.isPresent()) {
+            throw new IllegalArgumentException("Email already registered");
+        }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
 
     public boolean checkPassword(String rawPassword, String encodedPassword) {
-        // Matches the plain text login attempt with the hashed DB password
         return passwordEncoder.matches(rawPassword, encodedPassword);
     }
 
     public User findByEmail(String email) {
-        return userRepository.findAll().stream()
-                .filter(u -> u.getEmail().equals(email))
-                .findFirst()
-                .orElse(null);
+        return userRepository.findByEmail(email).orElse(null);
     }
 
     public List<User> getAllUsers() {

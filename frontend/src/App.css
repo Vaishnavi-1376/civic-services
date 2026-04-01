@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html, #root {
+  height: 100%;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: radial-gradient(circle at top, #eef5ff 0%, #f6f9ff 40%, #d8e3fb 100%);
+}
+
+.app-container {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: #1a2638;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 2.4rem;
+  letter-spacing: -0.04em;
+  color: #1a2b5b;
+}
+
+main {
+  width: 100%;
+  max-width: 520px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 28px;
+  box-shadow: 0 28px 80px rgba(26, 42, 90, 0.12);
+  padding: 32px;
+  backdrop-filter: blur(12px);
+}
+
+.page-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.page-toggle button,
+button[type="submit"] {
+  border: none;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+  cursor: pointer;
+}
+
+.page-toggle button {
+  background: #e7ecff;
+  color: #3b4b83;
+}
+
+.page-toggle button.active {
+  background: linear-gradient(135deg, #3f61ff, #3286ff);
+  color: white;
+}
+
+.page-toggle button:hover,
+button[type="submit"]:hover {
+  transform: translateY(-1px);
+}
+
+form h2 {
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+  color: #152048;
+}
+
+label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #2d3b5e;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d8e3f4;
+  border-radius: 14px;
+  background: #f8fbff;
+  font-size: 1rem;
+  color: #1c2640;
+}
+
+input:focus {
+  outline: none;
+  border-color: #5a77ff;
+  box-shadow: 0 0 0 3px rgba(72, 96, 255, 0.12);
+}
+
+button[type="submit"] {
+  margin-top: 24px;
+  width: 100%;
+  background: linear-gradient(135deg, #3f61ff, #3286ff);
+  color: white;
+}
+
+button[type="button"] {
+  margin-top: 20px;
+  width: 100%;
+  background: #f1f4ff;
+  color: #2f4364;
+}
+
+.message {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(49, 108, 255, 0.08);
+  color: #1f3b7f;
+  min-height: 36px;
+}
+
+@media (max-width: 560px) {
+  .card {
+    padding: 24px;
+  }
+
+  .page-toggle {
+    grid-template-columns: 1fr;
+  }
+}
