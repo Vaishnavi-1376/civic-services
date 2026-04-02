@@ -13,7 +13,7 @@ import java.util.Date;
 @Component
 public class JwtUtil {
 
-    private static final String SECRET = "UrbanCivicServicesJwtSecret2026";
+    private static final String SECRET = "UrbanCivicServicesJwtSecret2026UltraSecureKeyForHmacSha256";
     private static final long EXPIRATION_MS = 1000 * 60 * 60 * 24;
 
     public String generateToken(String email) {

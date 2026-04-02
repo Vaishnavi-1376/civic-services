@@ -20,10 +20,12 @@ public class UserService {
     }
 
     public User registerUser(User user) {
-        Optional<User> existingUser = userRepository.findByEmail(user.getEmail());
+        String normalizedEmail = user.getEmail().trim().toLowerCase();
+        Optional<User> existingUser = userRepository.findByEmailIgnoreCase(normalizedEmail);
         if (existingUser.isPresent()) {
             throw new IllegalArgumentException("Email already registered");
         }
+        user.setEmail(normalizedEmail);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
@@ -33,7 +35,7 @@ public class UserService {
     }
 
     public User findByEmail(String email) {
-        return userRepository.findByEmail(email).orElse(null);
+        return userRepository.findByEmailIgnoreCase(email.trim().toLowerCase()).orElse(null);
     }
 
     public List<User> getAllUsers() {
